@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mango Discord Theme - Fresh, vibrant mango marketplace with Discord aesthetics */
+
+@layer base {
+  :root {
+    /* Discord Brand Colors */
+    --primary: 235 86% 65%;  /* Discord Blurple #5865F2 */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 235 86% 75%;
+    
+    /* Surface Colors - Discord Light Theme */
+    --background: 0 0% 100%;
+    --background-subtle: 210 11% 96%;  /* Discord light gray */
+    --foreground: 223 6% 20%;  /* Discord dark text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 223 6% 20%;
+    --card-hover: 210 11% 96%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 223 6% 20%;
+
+    --secondary: 210 11% 96%;
+    --secondary-foreground: 223 6% 20%;
+
+    --muted: 210 11% 96%;
+    --muted-foreground: 214 8% 45%;  /* Discord muted text */
+
+    --accent: 38 92% 50%;  /* Mango orange accent */
+    --accent-foreground: 0 0% 100%;
+
+    --success: 139 47% 43%;  /* Discord green */
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 359 82% 59%;  /* Discord red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 13% 89%;
+    --input: 216 13% 89%;
+    --ring: 235 86% 65%;
+
+    /* Design System Extensions */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(38 92% 50%));
+    --gradient-mango: linear-gradient(135deg, hsl(38 92% 50%), hsl(45 93% 47%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--background-subtle)));
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 1px 3px 0 hsl(223 6% 20% / 0.1), 0 1px 2px -1px hsl(223 6% 20% / 0.1);
+    --shadow-card-hover: 0 4px 12px -2px hsl(223 6% 20% / 0.15);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Discord Dark Theme */
+    --background: 220 7% 17%;  /* Discord dark background #2f3136 */
+    --background-subtle: 223 7% 20%;  /* Discord darker #36393f */
+    --foreground: 210 11% 85%;  /* Discord light text */
+
+    --card: 223 7% 20%;
+    --card-foreground: 210 11% 85%;
+    --card-hover: 225 7% 23%;
+
+    --popover: 223 7% 20%;
+    --popover-foreground: 210 11% 85%;
+
+    --primary: 235 86% 65%;  /* Discord Blurple */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 235 86% 75%;
+
+    --secondary: 225 7% 23%;
+    --secondary-foreground: 210 11% 85%;
+
+    --muted: 225 7% 23%;
+    --muted-foreground: 215 9% 45%;  /* Discord muted text in dark */
+
+    --accent: 38 92% 50%;  /* Mango orange */
+    --accent-foreground: 0 0% 100%;
+
+    --success: 139 47% 43%;  /* Discord green */
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 359 82% 59%;  /* Discord red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 7% 23%;
+    --input: 225 7% 23%;
+    --ring: 235 86% 65%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(38 92% 50%));
+    --gradient-mango: linear-gradient(135deg, hsl(38 92% 50%), hsl(45 93% 47%));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--background-subtle)));
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 1px 3px 0 hsl(210 11% 85% / 0.1), 0 1px 2px -1px hsl(210 11% 85% / 0.1);
+    --shadow-card-hover: 0 4px 12px -2px hsl(210 11% 85% / 0.2);
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
