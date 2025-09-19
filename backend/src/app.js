@@ -6,7 +6,7 @@ const app = express();
 
 // Enable CORS
 app.use(cors({
-  origin: "http://localhost:8081", // your frontend URL
+  origin: "http://localhost:8080", // your frontend URL
   methods: ["GET", "POST", "PUT", "DELETE"],
 }));
 

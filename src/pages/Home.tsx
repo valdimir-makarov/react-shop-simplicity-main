@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -71,6 +71,20 @@ const categories = [
 
 const Home = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [cartCount, setCartCount] = useState(0);
+
+  // Load cart count on mount
+  useEffect(() => {
+    const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
+    setCartCount(storedCart.length);
+  }, []);
+
+  const addToCart = (product: any) => {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    setCartCount(cart.length);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -115,11 +129,16 @@ const Home = () => {
                 <Heart className="h-4 w-4 mr-2" />
                 Wishlist
               </Button>
-              <Link to="/cart">
+              <Link to="/cart" className="relative">
                 <Button variant="default" size="sm">
                   <ShoppingCart className="h-4 w-4 mr-2" />
                   Cart
                 </Button>
+                {cartCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                    {cartCount}
+                  </span>
+                )}
               </Link>
             </div>
           </div>
@@ -229,7 +248,9 @@ const Home = () => {
                         </Badge>
                         <div className="flex items-center space-x-1">
                           <Star className="h-4 w-4 fill-accent text-accent" />
-                          <span className="text-sm font-medium">{product.rating}</span>
+                          <span className="text-sm font-medium">
+                            {product.rating}
+                          </span>
                           <span className="text-xs text-muted-foreground">
                             ({product.reviews})
                           </span>
@@ -250,6 +271,15 @@ const Home = () => {
                           </span>
                         )}
                       </div>
+
+                      <Button
+                        size="sm"
+                        variant="default"
+                        className="w-full mt-3"
+                        onClick={() => addToCart(product)}
+                      >
+                        Add to Cart
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
